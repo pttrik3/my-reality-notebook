@@ -4,57 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Reality Notebook</title>
-    <style>
-        /* Add all the same CSS styles from previous version */
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-        }
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        /* Include all the same CSS styles from the previous version */
-        /* ... (copy all the CSS from the previous version) ... */
-        
-        .export-buttons {
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .btn-success {
-            background-color: #27ae60;
-        }
-        
-        .btn-success:hover {
-            background-color: #219653;
-        }
-        
-        .history-item {
-            background: white;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border-left: 4px solid var(--secondary);
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
@@ -62,12 +12,208 @@
         <p>A No-Bullsh*t Look at How This Thing Works</p>
     </header>
 
-    <!-- Include all the same HTML structure from previous version -->
-    <!-- ... (copy all the HTML from previous version) ... -->
+    <div class="intro">
+        <p>Forget the textbook words. This is about what really happens. It's not about "triggers" and "cravings" - it's about memories that won't f*cking leave you alone, and the feelings they drag up from the bottom. This is your space to be honest about how this thing actually works in your head.</p>
+        
+        <div class="realities">
+            <div class="reality-card">
+                <h4>The Long Game</h4>
+                <p>This doesn't have an end date. It's not something you cure. It's something you learn to live with, like a bad knee that acts up when it rains.</p>
+            </div>
+            <div class="reality-card">
+                <h4>The Echo</h4>
+                <p>That old memory that hits you out of nowhere. The one that brings the feeling back - not the substance itself, but what it made you feel like for those few minutes.</p>
+            </div>
+            <div class="reality-card">
+                <h4>The Pull</h4>
+                <p>When your body starts moving before your brain catches up. That automatic reach for something that isn't there anymore.</p>
+            </div>
+            <div class="reality-card">
+                <h4>The Lie</h4>
+                <p>That voice that says "this time will be different." The one that convinces you you can handle it now, even though you know exactly how it ends.</p>
+            </div>
+            <div class="reality-card">
+                <h4>The Bill</h4>
+                <p>What comes due after. The wreckage you walk through the next morning. The look in people's eyes. The sh*t you have to clean up.</p>
+            </div>
+        </div>
+    </div>
 
-    <!-- ADD THIS NEW SECTION FOR DATA MANAGEMENT -->
-    <div class="section">
-        <h2>Data Management</h2>
+    <div class="tabs">
+        <div class="tab active" onclick="openTab('morning')">When I Start My Day</div>
+        <div class="tab" onclick="openTab('evening')">At The End Of My Day</div>
+        <div class="tab" onclick="openTab('reality')">My Reality Notebook</div>
+        <div class="tab" onclick="openTab('data')">Data & History</div>
+    </div>
+
+    <div id="morning" class="tab-content active section">
+        <h2>Morning Check-In</h2>
+        
+        <h3>Today's Weather Report:</h3>
+        <p>What's the emotional forecast looking like?</p>
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="radio" id="weather-clear" name="weather" value="Clear skies">
+                <label for="weather-clear">Clear skies</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="radio" id="weather-cloudy" name="weather" value="Cloudy with a chance of bullsh*t">
+                <label for="weather-cloudy">Cloudy with a chance of bullsh*t</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="radio" id="weather-storm" name="weather" value="Storm warnings">
+                <label for="weather-storm">Storm warnings</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="radio" id="weather-unknown" name="weather" value="No f*cking idea">
+                <label for="weather-unknown">No f*cking idea</label>
+            </div>
+        </div>
+        
+        <h3>What Echoes Might Show Up Today?</h3>
+        <p>Any memories or feelings I can see coming?</p>
+        <textarea id="morning-echoes" placeholder="Write your thoughts here..."></textarea>
+        
+        <h3>My Emergency Exits:</h3>
+        <p>If The Pull starts, I will:</p>
+        <input type="text" id="morning-exit1" placeholder="Text _________________">
+        <input type="text" id="morning-exit2" placeholder="Go to _________________">
+        <input type="text" id="morning-exit3" placeholder="Do _________________">
+        
+        <h3>One True Thing I'm Doing For Myself Today:</h3>
+        <textarea id="morning-true-thing" placeholder="Write your commitment here..."></textarea>
+        
+        <div class="quote">
+            "I don't have to solve everything today. I just have to stay in the game."
+        </div>
+        
+        <button class="btn" onclick="saveMorningData()">Save Morning Check-In</button>
+        <button class="btn btn-danger" onclick="clearMorningData()">Clear</button>
+    </div>
+
+    <div id="evening" class="tab-content section">
+        <h2>Nighttime Reality Check</h2>
+        
+        <h3>Where The Lie Tried To Get Me Today:</h3>
+        <p>Did that voice show up? What did it say?</p>
+        <textarea id="evening-lie" placeholder="Write your thoughts here..."></textarea>
+        
+        <h3>Times I Almost Paid The Bill:</h3>
+        <p>Where did I almost screw up today?</p>
+        <textarea id="evening-bill" placeholder="Write your thoughts here..."></textarea>
+        
+        <h3>Where I Actually Won:</h3>
+        <p>What small victory did I have, even if it was just surviving?</p>
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="checkbox" id="win-echo" value="I recognized The Echo for what it was">
+                <label for="win-echo">I recognized The Echo for what it was</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="win-pull" value="I stopped The Pull before it took over">
+                <label for="win-pull">I stopped The Pull before it took over</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="win-lie" value="I called out The Lie for the bullsh*t it is">
+                <label for="win-lie">I called out The Lie for the bullsh*t it is</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="win-bill" value="I remembered The Bill before it came due">
+                <label for="win-bill">I remembered The Bill before it came due</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="win-other" value="Other">
+                <label for="win-other">Other:</label>
+                <input type="text" id="win-other-text" style="width: 60%; margin-left: 10px;">
+            </div>
+        </div>
+        
+        <h3>What I Learned About This Thing Today:</h3>
+        <textarea id="evening-learned" placeholder="Write your thoughts here..."></textarea>
+        
+        <div class="quote">
+            "I made it through today. That's enough."
+        </div>
+        
+        <button class="btn" onclick="saveEveningData()">Save Evening Check-In</button>
+        <button class="btn btn-danger" onclick="clearEveningData()">Clear</button>
+    </div>
+
+    <div id="reality" class="tab-content section">
+        <h2>My Reality Notebook</h2>
+        
+        <h3>Step 1: Where I'm At Right Now</h3>
+        <p>No right answers, just where you actually are.</p>
+        <p>What's the main thing keeping me coming back to this fight?</p>
+        <textarea id="reality-fight" placeholder="Write your thoughts here..."></textarea>
+        
+        <p>If I'm being completely honest, the word that describes my relationship with using is:</p>
+        <input type="text" id="reality-word" placeholder="Your word here...">
+        
+        <h3>Step 2: The Long Game</h3>
+        <p>Looking at this without the fairy tale ending.</p>
+        <p>What's the hardest part about accepting this doesn't just "go away"?</p>
+        <textarea id="reality-hardest" placeholder="Write your thoughts here..."></textarea>
+        
+        <p>What's one small proof I can handle long-term sh*t? (Something else I've stuck with, even when it sucked)</p>
+        <textarea id="reality-proof" placeholder="Write your thoughts here..."></textarea>
+        
+        <h3>Step 3: The Echo vs. The Pull</h3>
+        <p>Separating the memory from the reaction.</p>
+        
+        <h4>The Echo (The Memory That Won't Quit)</h4>
+        <p>The memories that hit hardest are usually about:</p>
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="checkbox" id="echo-place" value="A specific place">
+                <label for="echo-place">A specific place</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="echo-time" value="A certain time of day">
+                <label for="echo-time">A certain time of day</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="echo-feeling" value="A particular feeling">
+                <label for="echo-feeling">A particular feeling</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="echo-other" value="Other">
+                <label for="echo-other">Other:</label>
+                <input type="text" id="echo-other-text" style="width: 60%; margin-left: 10px;">
+            </div>
+        </div>
+        
+        <p>When the echo shows up, what's the feeling it brings with it?</p>
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="checkbox" id="feeling-numb" value="The numbness">
+                <label for="feeling-numb">The numbness</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="feeling-confident" value="The confidence">
+                <label for="feeling-confident">The confidence</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="feeling-escape" value="The escape">
+                <label for="feeling-escape">The escape</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="feeling-other" value="Other">
+                <label for="feeling-other">Other:</label>
+                <input type="text" id="feeling-other-text" style="width: 60%; margin-left: 10px;">
+            </div>
+        </div>
+        
+        <h4>The Pull (When Your Body Takes Over)</h4>
+        <p>I notice my body starting to move toward using when:</p>
+        <textarea id="reality-pull" placeholder="Write your thoughts here..."></textarea>
+        
+        <button class="btn" onclick="saveRealityData()">Save My Reality Notebook</button>
+        <button class="btn btn-danger" onclick="clearRealityData()">Clear</button>
+    </div>
+
+    <div id="data" class="tab-content section">
+        <h2>Data Management & History</h2>
         <p>Save your progress or start fresh</p>
         
         <div class="export-buttons">
@@ -91,103 +237,9 @@
 
     <footer>
         <p>This isn't about being perfect. It's about being real. And you're still here, which means you're still in the fight.</p>
-        <p>Your data is saved only in this browser. Export it to keep it safe.</p>
+        <p>Your data is saved only in your browser. Export it to keep it safe.</p>
     </footer>
 
-    <script>
-        // Include all the previous JavaScript functions
-        // ... (copy all the JavaScript from previous version) ...
-
-        // NEW FUNCTIONS FOR DATA MANAGEMENT
-        function exportData() {
-            const allData = {
-                morning: JSON.parse(localStorage.getItem('morningData') || '{}'),
-                evening: JSON.parse(localStorage.getItem('eveningData') || '{}'),
-                reality: JSON.parse(localStorage.getItem('realityData') || '{}'),
-                exportDate: new Date().toISOString()
-            };
-            
-            const dataStr = JSON.stringify(allData, null, 2);
-            const dataBlob = new Blob([dataStr], {type: 'application/json'});
-            
-            // Create download link
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(dataBlob);
-            link.download = 'reality-notebook-backup.json';
-            link.click();
-            
-            alert('Data exported! Save this file to keep your progress safe.');
-        }
-
-        function importData() {
-            document.getElementById('data-import').style.display = 'block';
-        }
-
-        function confirmImport() {
-            const importText = document.getElementById('import-text').value;
-            try {
-                const importedData = JSON.parse(importText);
-                
-                if (importedData.morning) {
-                    localStorage.setItem('morningData', JSON.stringify(importedData.morning));
-                }
-                if (importedData.evening) {
-                    localStorage.setItem('eveningData', JSON.stringify(importedData.evening));
-                }
-                if (importedData.reality) {
-                    localStorage.setItem('realityData', JSON.stringify(importedData.reality));
-                }
-                
-                alert('Data imported successfully! Refreshing page...');
-                location.reload();
-            } catch (e) {
-                alert('Invalid data format. Please check your import file.');
-            }
-        }
-
-        function cancelImport() {
-            document.getElementById('data-import').style.display = 'none';
-            document.getElementById('import-text').value = '';
-        }
-
-        function clearAllData() {
-            if (confirm('Are you sure? This will delete ALL your saved data permanently.')) {
-                localStorage.clear();
-                alert('All data cleared. Refreshing page...');
-                location.reload();
-            }
-        }
-
-        // Load history
-        function loadHistory() {
-            const historyList = document.getElementById('history-list');
-            const morningData = JSON.parse(localStorage.getItem('morningData') || '{}');
-            const eveningData = JSON.parse(localStorage.getItem('eveningData') || '{}');
-            
-            if (morningData.date || eveningData.date) {
-                let historyHTML = '';
-                if (morningData.date) {
-                    historyHTML += `<div class="history-item">
-                        <strong>${morningData.date}</strong> - Morning check-in saved
-                    </div>`;
-                }
-                if (eveningData.date) {
-                    historyHTML += `<div class="history-item">
-                        <strong>${eveningData.date}</strong> - Evening check-in saved
-                    </div>`;
-                }
-                historyList.innerHTML = historyHTML;
-            } else {
-                historyList.innerHTML = '<p>No check-in history yet.</p>';
-            }
-        }
-
-        // Update window.onload to include history loading
-        const originalOnLoad = window.onload;
-        window.onload = function() {
-            if (originalOnLoad) originalOnLoad();
-            loadHistory();
-        };
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
